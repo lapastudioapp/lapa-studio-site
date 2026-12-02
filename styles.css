@@ -415,26 +415,40 @@ a {
   bottom: 18px;
 }
 
-/* A Nata screen, drawn after the app's own Today: tokens per palette */
+/* A Nata screen, drawn after the app's own Today (Sky, 2026-12-02): tokens per theme */
 
 .nata {
-  --muted: color-mix(in srgb, var(--t) 55%, transparent);
-  --hair: color-mix(in srgb, var(--t) 10%, transparent);
+  --muted: color-mix(in srgb, var(--t) 64%, transparent);
+  --divider: color-mix(in srgb, var(--t) 16%, transparent);
+  --track: color-mix(in srgb, var(--t) 7%, transparent);
+  --ring: color-mix(in srgb, var(--t) 30%, transparent);
+  --edge-line: transparent;
+  --lift: 0 5px 15px color-mix(in srgb, var(--t) 6%, transparent), 0 0.6px 1.2px color-mix(in srgb, var(--t) 4%, transparent);
+  --float: 0 7px 19px color-mix(in srgb, var(--t) 10%, transparent), 0 1.2px 2.4px color-mix(in srgb, var(--t) 6%, transparent);
   height: 100%;
   border-radius: 36px;
   overflow: hidden;
   position: relative;
   color: var(--t);
-  background:
-    radial-gradient(120% 70% at 100% 0%, color-mix(in srgb, var(--a) 22%, transparent), transparent 70%),
-    var(--g);
-  font-size: 8.6px;
+  background: var(--glow, none), var(--g);
+  font-size: 9.7px;
   line-height: 1.3;
+  font-variant-numeric: tabular-nums;
   padding: 0 12px;
 }
-.nata.teal { --g: #eff4f3; --s: #ffffff; --t: #14211f; --a: #0f766e; --on: #ffffff; }
-.nata.forest { --g: #f1f4ef; --s: #ffffff; --t: #16201a; --a: #2f6b3f; --on: #ffffff; }
-.nata.rose-dark { --g: #1e1517; --s: #2c2023; --t: #faf1f2; --a: #f07a8c; --on: #201e1d; --hair: rgba(250, 241, 242, 0.14); }
+.nata.sky { --g: #fafbfc; --s: #ffffff; --t: #0f1e2a; --a: #0288b8; --on: #ffffff; }
+.nata.sky-dark {
+  --g: #111314; --s: #212325; --t: #eff7fb; --a: #0288b8; --on: #ffffff;
+  --muted: color-mix(in srgb, var(--t) 55%, transparent);
+  --divider: color-mix(in srgb, var(--t) 18%, transparent);
+  --edge-line: color-mix(in srgb, var(--t) 14%, transparent);
+  --lift: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --float: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+/* The ground's light, as the app draws it per part of the day */
+.nata.morning { --glow: radial-gradient(90% 46% at 0% 0%, color-mix(in srgb, #0288b8 16%, transparent), color-mix(in srgb, #b26106 7%, transparent) 55%, transparent 100%); }
+.nata.afternoon { --glow: radial-gradient(85% 40% at 50% 0%, color-mix(in srgb, #0288b8 15%, transparent), color-mix(in srgb, #027ab8 6%, transparent) 55%, transparent 100%); }
+.nata.evening { --glow: radial-gradient(95% 50% at 100% 6%, color-mix(in srgb, #0288b8 30%, transparent), color-mix(in srgb, #c84a5c 14%, transparent) 55%, transparent 100%); }
 .nata svg {
   width: 1em;
   height: 1em;
@@ -474,89 +488,139 @@ a {
 }
 .n-head {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin: 8px 0 10px;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 0 12px;
 }
-.n-greet {
-  color: var(--muted);
-  font-size: 9px;
-  margin: 0;
-}
-.n-date {
-  font-size: 12.5px;
+.n-day {
+  font-size: 30px;
+  line-height: 1;
   font-weight: 700;
-  margin: 1px 0 0;
+  letter-spacing: -0.02em;
+}
+.n-when {
+  flex: 1;
+  min-width: 0;
+}
+.n-weekday {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.n-month {
+  display: block;
+  color: var(--muted);
+  font-size: 10.5px;
 }
 .n-round {
   display: flex;
   gap: 5px;
 }
 .n-round span {
-  width: 25px;
-  height: 25px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: var(--s);
-  border: 0.75px solid var(--hair);
+  border: 0.75px solid var(--edge-line);
+  box-shadow: var(--lift);
+  color: var(--muted);
   display: grid;
   place-items: center;
-  font-size: 11px;
+  font-size: 13px;
 }
 .n-week {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   text-align: center;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 .n-week span {
   color: var(--muted);
-  font-size: 8.5px;
+  font-size: 9.2px;
 }
 .n-week b {
   display: grid;
   place-items: center;
   width: 22px;
   height: 22px;
-  margin: 3px auto 0;
+  margin: 2px auto 0;
   border-radius: 50%;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
 }
-.n-week .next {
+.n-week .end {
   color: var(--t);
-  font-weight: 600;
+  font-weight: 700;
 }
-.n-week .next b {
+.n-week .end b {
   font-weight: 700;
 }
 .n-week .now b {
   background: var(--a);
   color: var(--on);
 }
+.n-chips {
+  display: flex;
+  gap: 5px;
+  margin: 0 -12px 12px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.n-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--track);
+  font-size: 8.6px;
+  font-weight: 600;
+}
+.n-chips svg {
+  font-size: 10px;
+  color: var(--tag);
+}
+.n-chips .on {
+  background: var(--t);
+  color: var(--g);
+}
 .n-h {
-  font-size: 12.5px;
-  font-weight: 700;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   margin: 12px 0 7px;
 }
 .n-h small {
   font-weight: 400;
   color: var(--muted);
   font-size: 11px;
-  margin-left: 3px;
+}
+.n-h em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 8.6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
 }
 .n-event {
   display: flex;
-  gap: 7px;
-  margin-bottom: 6px;
+  gap: 8px;
+  margin-bottom: 7px;
 }
 .n-time {
-  width: 26px;
+  width: 28px;
   flex: none;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 2px;
-  font-size: 7.6px;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 8.6px;
   font-weight: 600;
 }
 .n-time i {
@@ -564,72 +628,88 @@ a {
   font-weight: 400;
   color: var(--muted);
 }
-.n-time::after {
-  content: none;
-}
 .n-card {
   flex: 1;
-  min-height: 38px;
+  min-height: 40px;
   background: var(--s);
-  border: 0.75px solid var(--hair);
+  border: 0.75px solid var(--edge-line);
   border-radius: 10px;
-  padding: 7px 8px 7px 10px;
+  padding: 8px 10px;
   position: relative;
   overflow: hidden;
   display: flex;
   align-items: center;
   gap: 6px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--lift);
 }
-.n-card::before {
+.n-card[style*="--tag"]::before {
   content: "";
   position: absolute;
   left: 0;
   top: 0;
   bottom: 0;
-  width: 2.5px;
-  background: var(--edge, var(--a));
+  width: 2px;
+  background: var(--tag);
 }
-.n-card .grow {
+.n-card .grow,
+.n-row .grow {
   flex: 1;
   min-width: 0;
 }
 .n-title {
   font-weight: 600;
-  font-size: 9.2px;
+  font-size: 9.7px;
   display: block;
 }
 .n-sub {
   color: var(--muted);
-  font-size: 7.8px;
   display: block;
   margin-top: 1px;
 }
 .n-tag {
-  font-size: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 7.9px;
   font-weight: 600;
-  color: var(--edge);
-  background: color-mix(in srgb, var(--edge) 12%, transparent);
+  background: var(--track);
   border-radius: 999px;
   padding: 2px 6px;
   white-space: nowrap;
+  align-self: flex-start;
 }
-.n-task {
+.n-tag svg {
+  color: var(--tag);
+}
+.n-tasks {
   background: var(--s);
-  border: 0.75px solid var(--hair);
-  border-radius: 12px;
-  padding: 8px 9px;
+  border: 0.75px solid var(--edge-line);
+  border-radius: 10px;
+  box-shadow: var(--lift);
+  padding: 0 10px;
+}
+.n-row {
   display: flex;
   gap: 8px;
   align-items: center;
-  margin-bottom: 6px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  min-height: 34px;
+  padding: 6px 0;
+  position: relative;
+}
+.n-row + .n-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 21px;
+  right: 0;
+  height: 0.6px;
+  background: var(--divider);
 }
 .n-ring {
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  border: 1.4px solid var(--ring, color-mix(in srgb, var(--t) 35%, transparent));
+  border: 1.2px solid var(--ring-color, var(--ring));
   flex: none;
 }
 .n-meta {
@@ -637,14 +717,14 @@ a {
   align-items: center;
   gap: 5px;
   color: var(--muted);
-  font-size: 7.6px;
+  font-size: 8.4px;
   margin-top: 2px;
 }
 .n-chip {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  background: color-mix(in srgb, var(--t) 8%, transparent);
+  background: var(--track);
   border-radius: 999px;
   padding: 1.5px 5px;
 }
@@ -662,10 +742,10 @@ a {
   display: flex;
   justify-content: space-between;
   background: var(--s);
-  border: 0.75px solid var(--hair);
+  border: 0.75px solid var(--edge-line);
   border-radius: 999px;
   padding: 3px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--float);
 }
 .n-tabs span {
   flex: 1;
@@ -673,31 +753,34 @@ a {
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: 4px 0 3px;
+  padding: 5px 0 4px;
   border-radius: 999px;
-  font-size: 6.4px;
+  font-size: 6.6px;
   font-weight: 600;
   color: var(--muted);
 }
 .n-tabs svg {
-  font-size: 11px;
+  font-size: 12px;
 }
 .n-tabs .on {
   background: var(--a);
   color: var(--on);
 }
 .n-plus {
-  width: 38px;
-  height: 38px;
+  width: 39px;
+  height: 39px;
   border-radius: 50%;
   background: var(--s);
-  border: 0.75px solid var(--hair);
+  border: 0.75px solid var(--edge-line);
   color: var(--a);
   display: grid;
   place-items: center;
-  font-size: 16px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  font-size: 17px;
+  box-shadow: var(--float);
   flex: none;
+}
+.n-plus svg {
+  stroke-width: 2.5;
 }
 
 /* Highlights */
@@ -798,6 +881,13 @@ section {
 .app-feature > div > p {
   color: var(--ink-soft);
   margin: 0 0 20px;
+}
+.app-feature > div > p.app-slogan {
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
 }
 .ticks {
   list-style: none;
